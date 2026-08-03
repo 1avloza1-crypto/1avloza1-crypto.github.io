@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Диагностика отношений — LOZALOVE</title>
+  <meta name="description" content="Персональная диагностика отношений LOZALOVE с созданием PDF на вашем устройстве.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/diagnostika/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="LOZALOVE — главная">LOZA<span>LOVE</span></a>
+    <div class="privacy-note">Ответы остаются на вашем устройстве</div>
+  </header>
+
+  <main class="shell">
+    <section id="intro" class="card intro">
+      <p class="eyebrow">Персональная диагностика отношений</p>
+      <h1>Ответьте так, как складывались отношения в последние 2–3 месяца</h1>
+      <p class="lead">48 утверждений займут около 10–12 минут. После заполнения результат будет рассчитан прямо в браузере, и вы сможете скачать персональный PDF.</p>
+      <ul class="facts">
+        <li>ответы не отправляются на сервер;</li>
+        <li>email здесь не требуется;</li>
+        <li>результат не является медицинским диагнозом.</li>
+      </ul>
+      <label class="field"><span>Как к вам обращаться в отчёте?</span><input id="client-name" maxlength="60" autocomplete="name" placeholder="Например, Мария"></label>
+      <label class="check"><input id="age-confirm" type="checkbox"><span>Подтверждаю, что мне уже исполнилось 18 лет.</span></label>
+      <label class="check"><input id="privacy-confirm" type="checkbox"><span>Я согласен(на) с <a href="/consent/" target="_blank">условиями обработки данных</a>. Понимаю, что ответы обрабатываются локально на моём устройстве и не сохраняются LOZALOVE.</span></label>
+      <button id="start-button" class="button primary" type="button">Начать диагностику</button>
+      <p id="intro-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="quiz" class="card quiz" hidden>
+      <div class="progress-head"><span id="step-label">Раздел 1 из 7</span><span id="progress-label">0%</span></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div id="question-list"></div>
+      <div class="actions"><button id="back-button" class="button secondary" type="button">Назад</button><button id="next-button" class="button primary" type="button">Продолжить</button></div>
+      <p id="quiz-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="context" class="card" hidden>
+      <p class="eyebrow">Последние вопросы</p>
+      <h2>Контекст и безопасность</h2>
+      <p class="muted">Эти ответы не влияют на баллы, но помогают правильно и безопасно прочитать результат.</p>
+      <label class="field"><span>Как долго вы вместе?</span><select id="together"><option value="">Выберите</option><option>Менее года</option><option>1–3 года</option><option>4–7 лет</option><option>8–15 лет</option><option>Более 15 лет</option></select></label>
+      <label class="field"><span>Как давно вас беспокоит снижение близости или желания?</span><select id="duration"><option value="">Выберите</option><option>Меньше месяца</option><option>1–3 месяца</option><option>4–12 месяцев</option><option>Более года</option></select></label>
+      <fieldset class="safety-field"><legend>Чувствуете ли вы себя в безопасности в отношениях?</legend><label><input type="radio" name="safe" value="Да"> Да</label><label><input type="radio" name="safe" value="Иногда нет"> Иногда нет</label><label><input type="radio" name="safe" value="Часто нет"> Часто нет</label><label><input type="radio" name="safe" value="Нет"> Нет</label></fieldset>
+      <fieldset class="safety-field"><legend>Есть ли угрозы, контроль, принуждение или физическая агрессия?</legend><label><input type="radio" name="redflags" value="Нет"> Нет</label><label><input type="radio" name="redflags" value="Да"> Да</label></fieldset>
+      <div class="actions"><button id="context-back" class="button secondary" type="button">Назад</button><button id="finish-button" class="button primary" type="button">Получить результат</button></div>
+      <p id="context-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="result" class="card result" hidden>
+      <p class="eyebrow">Ваш результат готов</p>
+      <h2 id="result-title"></h2>
+      <div class="index-card"><span>Индекс отношений</span><strong id="relationship-index">—</strong><small>из 100</small></div>
+      <div id="safety-message" class="safety-message" hidden></div>
+      <h3>Карта восьми сфер</h3>
+      <div id="score-chart" class="score-chart"></div>
+      <div class="scenario-summary"><div><span>Главный сценарий</span><strong id="main-scenario"></strong></div><div><span>Усиливающий сценарий</span><strong id="secondary-scenario"></strong></div></div>
+      <button id="download-button" class="button primary download" type="button">Скачать персональный PDF</button>
+      <p id="download-status" class="muted" aria-live="polite">PDF создаётся только после нажатия и остаётся на вашем устройстве.</p>
+      <button id="restart-button" class="text-button" type="button">Пройти заново</button>
+    </section>
+  </main>
+
+  <footer>LOZALOVE · Авторская диагностика текущего состояния отношений · <a href="mailto:marialozapsy@gmail.com">Поддержка</a></footer>
+  <script src="/diagnostika/app.js" defer></script>
+</body>
+</html>
