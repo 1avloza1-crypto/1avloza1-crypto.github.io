@@ -10,7 +10,15 @@ await mkdir(output, { recursive: true });
 
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (excluded.has(entry.name)) continue;
-  await cp(join(root, entry.name), join(output, entry.name), { recursive: true });
+  const route = /^(webinar|test|course)\.html$/.exec(entry.name);
+  if (route) {
+    const directory = join(output, route[1]);
+    await mkdir(directory, { recursive: true });
+    await cp(join(root, entry.name), join(directory, 'index.html'));
+  } else {
+    await cp(join(root, entry.name), join(output, entry.name), { recursive: true });
+  }
 }
 
 console.log('Static LOZALOVE site built in dist/');
+
